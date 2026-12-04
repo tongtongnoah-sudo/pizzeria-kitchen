@@ -2,6 +2,7 @@
 
 from kitchen.lookup import binary_lookup, find_order, first_order, linear_lookup
 from kitchen.orders import make_orders
+from kitchen.rail import build_rail, rail_length, rail_total
 from kitchen.recursive import (
     count_item,
     find_order_recursive,
@@ -31,3 +32,8 @@ assert total_cents(orders) == total_cents_loop(orders)
 assert find_order_recursive(orders, 1005) == orders[5]
 assert find_order_recursive(orders, -1) is None
 assert count_item(make_orders(50), "veggie") == 14
+
+# Week 13
+rail = build_rail(make_orders(4))
+assert rail_length(rail) == 4 and rail_total(rail) == 8043
+assert rail_length(None) == 0 and rail_total(None) == 0
