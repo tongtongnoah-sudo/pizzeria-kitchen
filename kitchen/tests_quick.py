@@ -9,7 +9,12 @@ from kitchen.recursive import (
     total_cents,
     total_cents_loop,
 )
-from kitchen.sorting import selection_sort_by_total
+from kitchen.sorting import (
+    priciest_order,
+    quicksort_by_minute,
+    quicksort_depth,
+    selection_sort_by_total,
+)
 
 orders = make_orders(10)
 
@@ -37,3 +42,8 @@ assert count_item(make_orders(50), "veggie") == 14
 rail = build_rail(make_orders(4))
 assert rail_length(rail) == 4 and rail_total(rail) == 8043
 assert rail_length(None) == 0 and rail_total(None) == 0
+
+# Week 14
+assert quicksort_by_minute(orders[::-1]) == orders
+assert quicksort_depth(orders) == 9  # arrival order: one level per order
+assert priciest_order(make_orders(8), 0, 7).order_id == 1003

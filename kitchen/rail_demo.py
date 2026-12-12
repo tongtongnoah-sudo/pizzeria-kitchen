@@ -1,4 +1,4 @@
-"""Week 13: a short rail, then a very long one."""  # noqa: N999
+"""Week 13: a short rail, then a very long one."""
 
 import sys
 
