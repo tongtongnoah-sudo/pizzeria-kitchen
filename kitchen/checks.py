@@ -18,4 +18,6 @@ def item_counts(orders: list[Order]) -> dict[str, int]:
     counts: dict[str, int] = {}
     # Try it: for each order, add 1 to counts[order.item].
     # Hint: counts.get(key, 0) returns 0 for a key that isn't there yet.
+    for order in orders:
+        counts[order.item] = counts.get(order.item, 0) + 1
     return counts

@@ -1,6 +1,8 @@
 """Quick checks for the Kitchen Engine. Run: python -m kitchen.tests_quick"""
 
+from kitchen.checks import has_duplicate_ids, item_counts
 from kitchen.lookup import binary_lookup, find_order, first_order, linear_lookup
+from kitchen.order_index import OrderIndex
 from kitchen.orders import make_orders
 from kitchen.rail import build_rail, rail_length, rail_total
 from kitchen.recursive import (
@@ -47,3 +49,12 @@ assert rail_length(None) == 0 and rail_total(None) == 0
 assert quicksort_by_minute(orders[::-1]) == orders
 assert quicksort_depth(orders) == 9  # arrival order: one level per order
 assert priciest_order(make_orders(8), 0, 7).order_id == 1003
+
+# Week 15
+index = OrderIndex()  # 8 buckets, so orders 1000 and 1008 collide
+for order in orders:
+    index.put(order)
+assert index.get(1000) == orders[0] and index.get(1008) == orders[8]
+assert index.get(-1) is None
+assert has_duplicate_ids(orders + [orders[0]]) and not has_duplicate_ids(orders)
+assert item_counts(make_orders(100))["veggie"] == 28
